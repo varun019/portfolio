@@ -357,7 +357,7 @@ export default function Portfolio({ initialSection }: PortfolioProps) {
                 <span>Explore my work</span> <ArrowDown size={15} />
               </button>
               <a className="button secondary" href="/varun-saraswat.pdf" download>
-                <span>Download resume</span> <Download size={15} />
+                <span>Download Resume</span> <Download size={15} />
               </a>
             </div>
 
@@ -418,7 +418,7 @@ export default function Portfolio({ initialSection }: PortfolioProps) {
 
               <div className="stats-grid">
                 <SpotlightCard className="stat-card">
-                  <strong>3.5+</strong>
+                  <strong>3+</strong>
                   <span>Years of experience</span>
                 </SpotlightCard>
                 <SpotlightCard className="stat-card">
