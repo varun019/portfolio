@@ -1,46 +1,21 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const display = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
-
 export const metadata: Metadata = {
-  title: "Varun Saraswat | Senior Frontend Developer & Next.js Specialist",
-  description: "Portfolio of Varun Saraswat — Frontend Developer specializing in React.js, Next.js, TypeScript, and modern web application architecture.",
-  icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg"
-  },
+  metadataBase: new URL("https://portfolio-green-eight-71.vercel.app"),
+  title: "Varun Saraswat — React, Next.js & Full-Stack Developer",
+  description: "Varun Saraswat is a software developer in Ahmedabad with 3+ years of experience building React, Next.js, TypeScript and Node.js applications across enterprise, fintech and commerce.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Varun Saraswat | Senior Frontend Developer",
-    description: "Building responsive, accessible, and high-performance web experiences.",
+    title: "Varun Saraswat — Software Developer",
+    description: "Thoughtful interfaces. Practical engineering. Explore selected work across React, Next.js and full-stack development.",
+    url: "https://portfolio-green-eight-71.vercel.app",
     type: "website"
-  }
+  },
+  robots: { index: true, follow: true },
+  icons: { icon: "/icon.svg" }
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
+  return <html lang="en"><body>{children}</body></html>;
 }
