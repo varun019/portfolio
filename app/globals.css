@@ -17,3 +17,33 @@
   font-size: 14px;
   line-height: 1.7;
 }
+
+
+/* Portfolio utility controls */
+.portfolio-tools{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.tool-trigger,.tool-dialog header button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px;min-height:36px;border-radius:4px}
+.tool-trigger span{font:10px 'DM Mono',monospace}
+.tool-trigger:hover,.tool-trigger:focus-visible{border-color:var(--orange);color:var(--orange)}
+.tool-dialog{position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 32px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #0005}
+.tool-dialog::backdrop{background:#10181299;backdrop-filter:blur(4px)}
+.tool-dialog-inner{padding:20px;display:grid;gap:14px}
+.tool-dialog header{display:flex;align-items:center;justify-content:space-between}
+.tool-dialog input{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink);font:inherit}
+.palette-results{display:grid;gap:4px;max-height:45dvh;overflow:auto}
+.palette-results button{display:flex;justify-content:space-between;text-align:left;border:0;border-radius:4px;padding:12px;background:transparent;color:var(--ink)}
+.palette-results button[data-selected=true],.palette-results button:focus-visible{background:var(--ink);color:var(--paper)}
+.tool-dialog footer{font-size:12px;color:var(--muted)}
+.terminal-output{background:#142019;color:#d0e7ce;font:13px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;max-height:40dvh;overflow:auto;padding:16px;border-radius:6px}
+.tool-dialog form{display:flex;align-items:center;gap:10px}
+.tool-dialog form button{background:var(--ink);color:var(--paper);border:0;padding:12px;border-radius:4px}
+html[data-theme=dark]{color-scheme:dark;--paper:#171d19;--white:#202923;--ink:#eef1e8;--muted:#a9b5a8;--line:#465249;--orange:#f0a183;--dark:#101712}
+html[data-theme=dark] .site-header{background:rgba(23,29,25,.95)}
+html[data-theme=dark] .about-section,html[data-theme=dark] .stack-section{background:#263029}
+html[data-theme=dark] .hero-description,html[data-theme=dark] .hero-overline,html[data-theme=dark] .project-label,html[data-theme=dark] .project-desc,html[data-theme=dark] .about-right p,html[data-theme=dark] .company-name,html[data-theme=dark] .education-note,html[data-theme=dark] .project-tags span{color:#b9c5b7}
+html[data-theme=dark] .primary-button,html[data-theme=dark] .more-work:hover,html[data-theme=dark] .nav-resume:hover{background:#e5e9df;color:#172019!important}
+html[data-theme=dark] .mobile-menu{color:var(--ink)}
+html[data-theme=dark] .hero-monogram{color:#24352a}
+html[data-theme=dark] .hero-visual-border{background:#a9b5a3}
+html[data-theme=dark] .site-nav.is-open{background:var(--paper)}
+@media(max-width:900px){.tool-trigger span{display:none}.portfolio-tools{margin-left:auto}.header-inner{gap:10px}}
+@media(max-width:420px){.portfolio-tools{gap:3px}.tool-trigger{padding:5px;min-height:32px}.wordmark{font-size:17px}}
