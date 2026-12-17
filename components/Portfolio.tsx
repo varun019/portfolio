@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PortfolioTools from "./PortfolioTools";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, Copy, GitFork, Mail, Menu, X } from "lucide-react";
 
@@ -147,12 +148,7 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
     };
   }, []);
 
-  function sectionLink(section: string) {
-    return {
-      href: section === "top" ? "/" : `/${section}`,
-      scroll: false,
-      onNavigate: (event: { preventDefault: () => void }) => {
-        event.preventDefault();
+  function navigateSection(section: string) {
         setMenuOpen(false);
         const path = sectionPath(section);
         if (window.location.pathname !== path) window.history.pushState(null, "", path);
@@ -164,8 +160,10 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
           pendingScroll.current = false;
           window.dispatchEvent(new Event("scroll"));
         }, 1500);
-      },
-    };
+  }
+
+  function sectionLink(section: string) {
+    return { href: sectionPath(section), scroll: false, onNavigate: (event: { preventDefault: () => void }) => { event.preventDefault(); navigateSection(section); } };
   }
 
   async function copyEmail() {
@@ -184,6 +182,7 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
         ))}
         <a className="nav-resume" href="/varun-saraswat.pdf" target="_blank" rel="noopener noreferrer">Résumé <ArrowUpRight size={15}/></a>
       </nav>
+      <PortfolioTools navigate={navigateSection} skills={tools.map(t => t.items).join("\\n")} projects={projects.map(p => p.title).join(", ")} experience={experience.map(e => e.role + " — " + e.company).join("; ")} email={email}/>
       <button className="mobile-menu" type="button" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button>
     </div></header>
 
