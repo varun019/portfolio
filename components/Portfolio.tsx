@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, Copy, GitFork, Mail, Menu, X } from "lucide-react";
 
 const navSections = [
@@ -76,18 +76,24 @@ function ProjectArtwork({ kind }: { kind: string }) {
   );
 }
 
-function scrollToSection(section: string) {
-  document.getElementById(section)?.scrollIntoView();
+function scrollToSection(section: string, behavior: ScrollBehavior = "auto") {
+  document.getElementById(section)?.scrollIntoView({ behavior });
+}
+
+function sectionPath(section: string) {
+  return section === "intro" || section === "top" ? "/" : `/${section}`;
 }
 
 export default function Portfolio({ initialSection }: { initialSection?: string }) {
   const [activeSection, setActiveSection] = useState(initialSection);
+  const pendingScroll = useRef(false);
+  const scrollTimer = useRef<number | undefined>(undefined);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => scrollToSection(initialSection ?? "top"));
+    const frame = requestAnimationFrame(() => scrollToSection(initialSection ?? "top", "instant"));
     return () => cancelAnimationFrame(frame);
   }, [initialSection]);
 
@@ -100,7 +106,11 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
       const start = window.innerHeight * 0.3;
       const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
       const current = atBottom ? "contact" : sections.find((section) => section.getBoundingClientRect().bottom > start)?.id;
+      if (pendingScroll.current) return;
       setActiveSection(current);
+      if (current && window.location.pathname !== sectionPath(current)) {
+        window.history.replaceState(null, "", sectionPath(current) + window.location.search + window.location.hash);
+      }
     }
 
     function scheduleUpdate() {
@@ -108,12 +118,30 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
       frame = requestAnimationFrame(updateActiveSection);
     }
 
+    function finishScroll() {
+      pendingScroll.current = false;
+      window.clearTimeout(scrollTimer.current);
+      scheduleUpdate();
+    }
+
+    function restoreSection() {
+      const section = window.location.pathname.slice(1) || "top";
+      if (!document.getElementById(section)) return;
+      finishScroll();
+      scrollToSection(section, "instant");
+    }
+
     scheduleUpdate();
+    window.addEventListener("scrollend", finishScroll);
+    window.addEventListener("popstate", restoreSection);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(scrollTimer.current);
+      window.removeEventListener("scrollend", finishScroll);
+      window.removeEventListener("popstate", restoreSection);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
@@ -123,9 +151,19 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
     return {
       href: section === "top" ? "/" : `/${section}`,
       scroll: false,
-      onNavigate: () => {
+      onNavigate: (event: { preventDefault: () => void }) => {
+        event.preventDefault();
         setMenuOpen(false);
-        if (section === (initialSection ?? "top")) scrollToSection(section);
+        const path = sectionPath(section);
+        if (window.location.pathname !== path) window.history.pushState(null, "", path);
+        setActiveSection(section === "top" ? "intro" : section);
+        pendingScroll.current = true;
+        window.clearTimeout(scrollTimer.current);
+        scrollToSection(section);
+        scrollTimer.current = window.setTimeout(() => {
+          pendingScroll.current = false;
+          window.dispatchEvent(new Event("scroll"));
+        }, 1500);
       },
     };
   }
