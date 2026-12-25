@@ -1,5 +1,7 @@
 "use client";
 
+import { email, projects, experience, tools, education } from "./portfolioData";
+import AskVarun from "./AskVarun";
 import Link from "next/link";
 import PortfolioTools from "./PortfolioTools";
 import { useEffect, useRef, useState } from "react";
@@ -11,58 +13,6 @@ const navSections = [
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ] as const;
-
-const email = "varunsaraswat05@gmail.com";
-const projects = [
-  {
-    title: "Resource Management", sector: "Enterprise software",
-    description: "A multi-team workspace for project tracking, resource allocation, HR operations and reporting. Built around complex, role-based workflows.",
-    tags: ["React 19", "TypeScript", "Zustand", "TanStack Query"], visual: "resource",
-    detail: "Drag-and-drop resource allocation, role-based dashboards, attendance, approvals and project operations.",
-  },
-  {
-    title: "GS Player Admin", sector: "Streaming operations",
-    description: "An operations console for streaming devices, live sessions and content management, with remote actions and monitoring.",
-    tags: ["Next.js", "Socket.IO", "TypeScript", "React"], visual: "stream",
-    detail: "Real-time stream moderation, remote device termination, session telemetry and channel management.",
-  },
-  {
-    title: "XTrade2 Admin", sector: "Fintech",
-    description: "An administrative experience bringing account management, learning content, member permissions and notifications into one system.",
-    tags: ["Next.js", "TypeScript", "REST APIs"], visual: "trade",
-    detail: "Member administration, role permissions, notification flows and operational approval workflows.",
-  },
-  {
-    title: "SaleswiseB2B", sector: "Commerce & logistics",
-    description: "A B2B store management platform connecting sales, warehouse and delivery processes, including inventory and order fulfilment.",
-    tags: ["React", "Node.js", "Express", "MySQL"], visual: "sales",
-    detail: "Customer and product management, GRN, multi-role order processing and FIFO inventory workflows.",
-  },
-  {
-    title: "MetalVyapar", sector: "B2B marketplace",
-    description: "A trading platform for metal scrap with buyer, seller and administrator experiences and structured transaction journeys.",
-    tags: ["Next.js", "Node.js", "Express", "MySQL"], visual: "metal",
-    detail: "Listings, administrative approvals and buyer–seller transaction workflows.",
-  },
-  {
-    title: "MineMend Admin", sector: "Operations",
-    description: "A management dashboard for sites, operators and job progress, designed to make operational information easier to navigate.",
-    tags: ["React", "Node.js", "PostgreSQL"], visual: "mine",
-    detail: "Operator, site and job tracking screens with role-specific data views.",
-  },
-];
-
-const experience = [
-  { date: "SEP 2025 — Present", role: "Software Engineer — Frontend", company: "Devstree IT Services", details: "Built enterprise-grade React and Next.js interfaces, reusable components and data-heavy workflows across project management and streaming products." },
-  { date: "JAN 2025 — SEP 2025", role: "Frontend Developer", company: "Accel Fintech", details: "Developed the XTrade2 administrative interface for managing users, memberships, learning content and operational workflows." },
-  { date: "AUG 2023 — DEC 2024", role: "Junior MERN Stack Developer", company: "Techcronus Business Solutions", details: "Worked on business applications across frontend interfaces and backend API integrations using React, Node.js, Express and MySQL." },
-];
-
-const tools = [
-  { group: "The interface", items: "React.js, Next.js, TypeScript, JavaScript, HTML & CSS, Tailwind CSS" },
-  { group: "The application", items: "Node.js, Express.js, REST APIs, MySQL, MongoDB, PostgreSQL" },
-  { group: "The workflow", items: "TanStack Query, Zustand, Git, GitHub, Postman, Vite, Shadcn UI" },
-];
 
 function ProjectArtwork({ kind }: { kind: string }) {
   return (
@@ -210,10 +160,11 @@ export default function Portfolio({ initialSection }: { initialSection?: string 
 
       <section className="experience-section" id="experience"><div className="container"><div className="section-head"><div><h2>Experience</h2></div></div><div className="experience-list">{experience.map((job)=><article className="experience-row" key={job.company}><div><h3>{job.role}</h3><p className="company-name">{job.company}</p><p className="experience-detail">{job.details}</p></div><span className="experience-date">{job.date}</span></article>)}</div></div></section>
 
-      <section className="stack-section" id="skills"><div className="container"><div className="stack-intro"><h2>Skills</h2></div><div className="stack-grid">{tools.map((t)=><div className="stack-group" key={t.group}><span>{t.group}</span><p>{t.items}</p></div>)}</div><div className="education-note"><span>EDUCATION</span><p>B.E. in Information Technology · Vidush Somany Institute of Technology & Research · 2019–2023</p></div></div></section>
+      <section className="stack-section" id="skills"><div className="container"><div className="stack-intro"><h2>Skills</h2></div><div className="stack-grid">{tools.map((t)=><div className="stack-group" key={t.group}><span>{t.group}</span><p>{t.items}</p></div>)}</div><div className="education-note"><span>EDUCATION</span><p>{education}</p></div></div></section>
 
       <section className="contact-section" id="contact"><div className="container"><div className="contact-grid"><div><h2>Contact</h2><p>Whether it&apos;s a new role, a collaboration or a conversation about building something useful — I&apos;d love to hear from you.</p><a href={`mailto:${email}`} className="contact-main-link">Let&apos;s talk <ArrowUpRight size={30}/></a></div><div className="contact-side"><span>REACH OUT DIRECTLY</span><button className="email-copy" type="button" onClick={copyEmail}>{email}{copied ? <Check size={18}/> : <Copy size={18}/>}</button><span className="contact-copy-status" aria-live="polite">{copied ? "Email copied to clipboard" : "Click to copy email"}</span><div className="social-links"><a href="https://github.com/varun019" target="_blank" rel="noopener noreferrer"><GitFork size={18}/> GitHub <ArrowUpRight size={15}/></a><a href="https://www.linkedin.com/in/varun-saraswat-86815a220/" target="_blank" rel="noopener noreferrer"><BriefcaseBusiness size={18}/> LinkedIn <ArrowUpRight size={15}/></a><a href={`mailto:${email}`}><Mail size={18}/> Email <ArrowUpRight size={15}/></a></div></div></div></div></section>
     </main>
     <footer className="site-footer"><div className="container footer-inner"><Link {...sectionLink("top")} className="footer-mark">varun✳saraswat.</Link><span>© {new Date().getFullYear()} Varun Saraswat</span><Link {...sectionLink("top")}>Back to top ↑</Link></div></footer>
+    <AskVarun />
   </div>;
 }

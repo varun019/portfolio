@@ -47,3 +47,5 @@ html[data-theme=dark] .hero-visual-border{background:#a9b5a3}
 html[data-theme=dark] .site-nav.is-open{background:var(--paper)}
 @media(max-width:900px){.tool-trigger span{display:none}.portfolio-tools{margin-left:auto}.header-inner{gap:10px}}
 @media(max-width:420px){.portfolio-tools{gap:3px}.tool-trigger{padding:5px;min-height:32px}.wordmark{font-size:17px}}
+/* Leave room for the fixed assistant below the footer links. */
+.site-footer { padding-bottom: calc(66px + env(safe-area-inset-bottom)) }

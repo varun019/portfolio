@@ -21,12 +21,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local Environment Variables
-.env*.local
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # Vercel Deployment & Metadata
 .vercel

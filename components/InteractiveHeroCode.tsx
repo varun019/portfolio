@@ -10,14 +10,14 @@ const codeTabs = [
     icon: <FileCode size={13} />,
     lines: [
       { num: "01", content: <><b>const</b> developer = &#123;</> },
-      { num: "02", content: <>&nbsp;&nbsp;name: <em className="str">"Varun Saraswat"</em>,</> },
-      { num: "03", content: <>&nbsp;&nbsp;title: <em className="str">"Frontend Developer"</em>,</> },
-      { num: "04", content: <>&nbsp;&nbsp;exp: <span className="num">3.5</span> <span className="cmt">// Years of professional excellence</span></> },
+      { num: "02", content: <>&nbsp;&nbsp;name: <em className="str">&quot;Varun Saraswat&quot;</em>,</> },
+      { num: "03", content: <>&nbsp;&nbsp;title: <em className="str">&quot;Frontend Developer&quot;</em>,</> },
+      { num: "04", content: <>&nbsp;&nbsp;exp: <span className="num">3.5</span> <span className="cmt">{"// Years of professional excellence"}</span></> },
       { num: "05", content: <>&nbsp;&nbsp;stack: [</> },
-      { num: "06", content: <>&nbsp;&nbsp;&nbsp;&nbsp;<em className="str">"React.js"</em>, <em className="str">"Next.js"</em>,</> },
-      { num: "07", content: <>&nbsp;&nbsp;&nbsp;&nbsp;<em className="str">"TypeScript"</em>, <em className="str">"Tailwind"</em></> },
+      { num: "06", content: <>&nbsp;&nbsp;&nbsp;&nbsp;<em className="str">&quot;React.js&quot;</em>, <em className="str">&quot;Next.js&quot;</em>,</> },
+      { num: "07", content: <>&nbsp;&nbsp;&nbsp;&nbsp;<em className="str">&quot;TypeScript&quot;</em>, <em className="str">&quot;Tailwind&quot;</em></> },
       { num: "08", content: <>&nbsp;&nbsp;],</> },
-      { num: "09", content: <>&nbsp;&nbsp;status: <strong className="highlight">"Ready for Impact"</strong></> },
+      { num: "09", content: <>&nbsp;&nbsp;status: <strong className="highlight">&quot;Ready for Impact&quot;</strong></> },
       { num: "10", content: <>&#125;;</> },
     ],
     rawText: `const developer = {
@@ -34,10 +34,10 @@ const codeTabs = [
     icon: <Terminal size={13} />,
     lines: [
       { num: "01", content: <><b>export const</b> capabilities = &#123;</> },
-      { num: "02", content: <>&nbsp;&nbsp;architecture: <em className="str">"Component-Driven"</em>,</> },
-      { num: "03", content: <>&nbsp;&nbsp;state: [<em className="str">"Zustand"</em>, <em className="str">"TanStack Query"</em>],</> },
-      { num: "04", content: <>&nbsp;&nbsp;styling: [<em className="str">"Tailwind CSS"</em>, <em className="str">"CSS3"</em>],</> },
-      { num: "05", content: <>&nbsp;&nbsp;quality: <strong className="highlight">"100% Responsive & Performant"</strong></> },
+      { num: "02", content: <>&nbsp;&nbsp;architecture: <em className="str">&quot;Component-Driven&quot;</em>,</> },
+      { num: "03", content: <>&nbsp;&nbsp;state: [<em className="str">&quot;Zustand&quot;</em>, <em className="str">&quot;TanStack Query&quot;</em>],</> },
+      { num: "04", content: <>&nbsp;&nbsp;styling: [<em className="str">&quot;Tailwind CSS&quot;</em>, <em className="str">&quot;CSS3&quot;</em>],</> },
+      { num: "05", content: <>&nbsp;&nbsp;quality: <strong className="highlight">&quot;100% Responsive & Performant&quot;</strong></> },
       { num: "06", content: <>&#125;;</> },
     ],
     rawText: `export const capabilities = {
@@ -53,9 +53,9 @@ const codeTabs = [
     icon: <Layers size={13} />,
     lines: [
       { num: "01", content: <>&#123;</> },
-      { num: "02", content: <>&nbsp;&nbsp;<em className="str">"currentCompany"</em>: <strong className="highlight">"Devstree Services"</strong>,</> },
-      { num: "03", content: <>&nbsp;&nbsp;<em className="str">"domain"</em>: [<em className="str">"Fintech"</em>, <em className="str">"Enterprise"</em>, <em className="str">"B2B"</em>],</> },
-      { num: "04", content: <>&nbsp;&nbsp;<em className="str">"location"</em>: <em className="str">"Ahmedabad, Gujarat"</em></> },
+      { num: "02", content: <>&nbsp;&nbsp;<em className="str">&quot;currentCompany&quot;</em>: <strong className="highlight">&quot;Devstree Services&quot;</strong>,</> },
+      { num: "03", content: <>&nbsp;&nbsp;<em className="str">&quot;domain&quot;</em>: [<em className="str">&quot;Fintech&quot;</em>, <em className="str">&quot;Enterprise&quot;</em>, <em className="str">&quot;B2B&quot;</em>],</> },
+      { num: "04", content: <>&nbsp;&nbsp;<em className="str">&quot;location&quot;</em>: <em className="str">&quot;Ahmedabad, Gujarat&quot;</em></> },
       { num: "05", content: <>&#125;</> },
     ],
     rawText: `{
