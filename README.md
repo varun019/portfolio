@@ -11,7 +11,7 @@ Next.js 15 App Router, React 19 and TypeScript. Use Node.js 22 or 24 and npm.
 
 Run `npm run lint`, `npx tsc --noEmit` and `npm run build` before release. Use `npm start` to serve the build.
 
-## Ask Varun AI
+## Ask My AI
 
 The page and assistant share projects, employment, skills, education and email in `components/portfolioData.ts`. Update the additional profile and contact entries in `app/api/chat/knowledge.ts` when those facts change.
 

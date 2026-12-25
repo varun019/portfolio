@@ -130,12 +130,12 @@ export default function AskVarun() {
   }}>
     <button className={styles.launch} ref={launcher} hidden={open} aria-expanded={open}
       onClick={e => { e.currentTarget.dataset.restore = "true"; setOpen(true); }}>
-      <MessageCircle size={18}/> Ask Varun AI
+      <MessageCircle size={18}/> Ask My AI
     </button>
-    {open && <section className={styles.panel} role="dialog" aria-label="Ask Varun AI">
+    {open && <section className={styles.panel} role="dialog" aria-label="Ask My AI">
       <header>
         <span className={styles.mark}>VS</span>
-        <div><strong>Ask Varun AI</strong><small>Portfolio assistant</small></div>
+        <div><strong>Ask My AI</strong><small>Portfolio assistant</small></div>
         {!!turns.length && <button title="New conversation" aria-label="Reset conversation" onClick={reset}><RotateCcw size={17}/></button>}
         <button aria-label="Close chat" onClick={() => setOpen(false)}><X size={20}/></button>
       </header>
